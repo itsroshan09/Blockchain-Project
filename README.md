@@ -25,3 +25,7 @@ Trace a synthetic loan from `submit_loan.php` through the employee and admin app
 ## External services
 
 Keep mail and contract calls disabled during local review. Replace any embedded credentials with private configuration before integration testing. The application review path does not establish an on-chain audit trail.
+
+## License
+
+This project is licensed under the MIT License.
