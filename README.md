@@ -1,105 +1,27 @@
-# 🔗 Simple Blockchain in Python
+# Loan and claim review portal
 
-A basic implementation of a blockchain written in Python, built for educational purposes. This project demonstrates how blockchain technology works under the hood—using concepts like cryptographic hashing, proof of work, and chain validation.
+A PHP prototype for submitting and reviewing loan applications and claims. The core workflow stores state in MySQL. A separate Verbwire integration explores NFT contract deployment.
 
----
+## How it works
 
-## 🧠 What is This Project?
+| Source | Responsibility |
+| --- | --- |
+| [submit_loan.php](submit_loan.php) | Looks up the applicant and account before processing a loan request. |
+| [submit_claim.php](submit_claim.php) | Handles claim submissions. |
+| [approve_loan_admin.php](approve_loan_admin.php) | Updates loan and account status to `Disbursed` in the database. |
+| [check_status.php](check_status.php) | Provides the application status lookup. |
+| [deploy_contract.php](deploy_contract.php) | Uses Guzzle to send a separate contract deployment request to Verbwire. |
 
-This project simulates a **mini blockchain** system where each block:
-- Contains data, a timestamp, its hash, and the hash of the previous block
-- Is secured using **SHA-256 cryptographic hash**
-- Is mined using a simple **Proof-of-Work** mechanism
-- Forms a tamper-proof **linked chain**
+## Local setup
 
-It’s ideal for understanding **core blockchain principles** without using any third-party libraries or frameworks.
+Use PHP with MySQLi and Composer. Inspect [composer.json](composer.json) and run `composer install` for Guzzle. The submission handler also references `vendor2/autoload.php`.
 
----
+Configure `db.php` for an isolated `blockchain` database. The repository does not include a project SQL dump. Recreate the required tables from the handlers or obtain a compatible schema before attempting a full run.
 
-## 🧰 Tech Stack
+## Walkthrough
 
-- **Language:** Python 3
-- **Concepts:** Object-Oriented Programming, SHA-256 Hashing, Proof of Work, Chain Validation
+Trace a synthetic loan from `submit_loan.php` through the employee and admin approval handlers. Compare the status changes in `loans` and `accounts`. The database label records a workflow decision and provides no proof of a funds transfer.
 
----
+## External services
 
-## 📂 Project Structure
-
-Blockchain-Project/
-
-├── block.py # Block structure with hash and nonce
-
-├── blockchain.py # Blockchain logic: mining, validation
-
-├── main.py # Runner script to create & validate blockchain
-
-└── README.md # Documentation
-
-
----
-
-## 🚀 How to Run
-
-### Prerequisites
-- Python 3.x installed on your system
-
-### Steps to Run
-```bash
-git clone https://github.com/itsroshan09/Blockchain-Project.git
-cd Blockchain-Project
-python3 main.py
-
-
-🛠️ Features
-⛓️ Create a chain of blocks with unique hashes
-
-🔐 SHA-256 hashing for secure block linking
-
-🧩 Adjustable Proof-of-Work difficulty level
-
-✅ Blockchain validation to detect tampering
-
-📦 Easily extendable to support transactions or networking
-
-🎯 How It Works
-The Genesis Block is created (first block with no previous hash).
-
-New blocks are created and contain:
-
-Custom data
-
-Timestamp
-
-A calculated hash
-
-A pointer (hash) to the previous block
-
-The block is mined using a Proof-of-Work loop until the hash meets a required difficulty (e.g., starts with 0000).
-
-Once mined, the block is added to the chain.
-
-The full blockchain is validated by checking all hashes and links.
-
-
-
-📸 Sample Output (Console)
-Block 1 mined: 0000a7d0abf4b...
-Block 2 mined: 00001cd5a3e1f...
-Blockchain is valid: True
-
-📚 Learning Outcomes
-Understand how blockchains work internally
-
-Practice hashing, PoW algorithms, and chain validation
-
-Learn how blockchain prevents tampering and double spending
-
-👨‍💻 Author
-Roshan Patil
-LinkedIn | GitHub
-
-
-
-
-📜 License
-This project is licensed under the MIT License.
+Keep mail and contract calls disabled during local review. Replace any embedded credentials with private configuration before integration testing. The application review path does not establish an on-chain audit trail.
