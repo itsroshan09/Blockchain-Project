@@ -1,87 +1,105 @@
-# Loan and claim review portal
+# 🔗 Simple Blockchain in Python
 
-A PHP prototype for submitting and reviewing loan applications and claims. The core workflow stores state in MySQL. A separate Verbwire integration explores NFT contract deployment.
+A basic implementation of a blockchain written in Python, built for educational purposes. This project demonstrates how blockchain technology works under the hood—using concepts like cryptographic hashing, proof of work, and chain validation.
 
-## Why I built this
+---
 
-I wanted to examine how a request moves from an applicant to a reviewer and how the system records a decision. Loan and claim handling gave me two related examples with different supporting documents. The project also explores a separate question about using an external blockchain service.
+## 🧠 What is This Project?
 
-## How it works
+This project simulates a **mini blockchain** system where each block:
+- Contains data, a timestamp, its hash, and the hash of the previous block
+- Is secured using **SHA-256 cryptographic hash**
+- Is mined using a simple **Proof-of-Work** mechanism
+- Forms a tamper-proof **linked chain**
 
-| Source | Responsibility |
-| --- | --- |
-| [submit_loan.php](submit_loan.php) | Looks up the applicant and account before processing a loan request. |
-| [submit_claim.php](submit_claim.php) | Handles claim submissions. |
-| [approve_loan_admin.php](approve_loan_admin.php) | Updates loan and account status to `Disbursed` in the database. |
-| [check_status.php](check_status.php) | Provides the application status lookup. |
-| [deploy_contract.php](deploy_contract.php) | Uses Guzzle to send a separate contract deployment request to Verbwire. |
+It’s ideal for understanding **core blockchain principles** without using any third-party libraries or frameworks.
 
-## Design decisions and trade-offs
+---
 
-PHP handlers accept application details, associate them with user and account records, and write state to MySQL. The application handlers also move uploaded documents to disk. File storage and database storage can fail independently, so a successful upload alone does not establish a completed application.
+## 🧰 Tech Stack
 
-The deployment script builds an NFT contract request through Guzzle. A successful request to an external service would still require an explicit association with each application and a way to verify it. The SQL approval path alone cannot provide that guarantee.
+- **Language:** Python 3
+- **Concepts:** Object-Oriented Programming, SHA-256 Hashing, Proof of Work, Chain Validation
 
-## Minimum data contracts to inspect
+---
 
-| Handler | Fields used in the insert |
-| --- | --- |
-| [Loan submission](submit_loan.php) | `loan_id`, `user_id`, `loan_amount`, `loan_term`, `loan_purpose`, `document_hash` |
-| [Claim submission](submit_claim.php) | `claim_id`, `user_id`, `claim_amount`, `claim_reason`, `document` |
+## 📂 Project Structure
 
-These fields are a reading guide. They do not cover every lookup, key, default or approval table needed to reconstruct the database.
+Blockchain-Project/
 
-## Local setup
+├── block.py # Block structure with hash and nonce
 
-### 1. Get the source
+├── blockchain.py # Blockchain logic: mining, validation
 
-```sh
+├── main.py # Runner script to create & validate blockchain
+
+└── README.md # Documentation
+
+
+---
+
+## 🚀 How to Run
+
+### Prerequisites
+- Python 3.x installed on your system
+
+### Steps to Run
+```bash
 git clone https://github.com/itsroshan09/Blockchain-Project.git
 cd Blockchain-Project
-```
+python3 main.py
 
-### 2. Prepare the runtime
 
-Use PHP with MySQLi and Composer. Inspect [composer.json](composer.json) and run `composer install` for Guzzle. The submission handler also references `vendor2/autoload.php`.
+🛠️ Features
+⛓️ Create a chain of blocks with unique hashes
 
-Configure `db.php` for an isolated `blockchain` database. The repository does not include a project SQL dump. Recreate the required tables from the handlers or obtain a compatible schema before attempting a full run.
+🔐 SHA-256 hashing for secure block linking
 
-### 3. Configure the demo
+🧩 Adjustable Proof-of-Work difficulty level
 
-For a source-only check, install PHP CLI and run the following without contacting external services.
+✅ Blockchain validation to detect tampering
 
-```sh
-php -m
-php -l submit_loan.php
-php -l submit_claim.php
-php -l approve_loan_admin.php
-composer validate
-```
+📦 Easily extendable to support transactions or networking
 
-For an isolated application demo, enable MySQLi, provision a restricted database user, restore a compatible schema and review the upload directories. Disable outbound integrations and use only synthetic documents. Once those prerequisites are satisfied, use `php -S 127.0.0.1:8000` and visit `/index.php`.
+🎯 How It Works
+The Genesis Block is created (first block with no previous hash).
 
-## Walkthrough
+New blocks are created and contain:
 
-Trace a synthetic loan from `submit_loan.php` through the employee and admin approval handlers. Compare the status changes in `loans` and `accounts`. The database label records a workflow decision and provides no proof of a funds transfer.
+Custom data
 
-## What to verify
+Timestamp
 
-These are manual checks for a local build.
+A calculated hash
 
-| Scenario | What to inspect |
-| --- | --- |
-| Syntax check | Use the commands below before configuring a database. PHP lint does not execute application logic. |
-| Schema review | Compare the bound columns in the loan and claim inserts with your disposable schema. |
-| Approval consistency | Inspect both updates in `approve_loan_admin.php`. A status change should leave the application and account in agreement. |
+A pointer (hash) to the previous block
 
-## What I would improve next
+The block is mined using a Proof-of-Work loop until the hash meets a required difficulty (e.g., starts with 0000).
 
-Start with versioned schema migrations and explicit foreign keys. Then add transaction boundaries around status changes, isolate document storage outside the public directory and model permitted state transitions for each reviewer role. I would evaluate external verification separately after the core workflow is reproducible.
+Once mined, the block is added to the chain.
 
-## External services
+The full blockchain is validated by checking all hashes and links.
 
-Keep mail and contract calls disabled during local review. Replace any embedded credentials with private configuration before integration testing. The application review path does not establish an on-chain audit trail.
 
-## License
 
+📸 Sample Output (Console)
+Block 1 mined: 0000a7d0abf4b...
+Block 2 mined: 00001cd5a3e1f...
+Blockchain is valid: True
+
+📚 Learning Outcomes
+Understand how blockchains work internally
+
+Practice hashing, PoW algorithms, and chain validation
+
+Learn how blockchain prevents tampering and double spending
+
+👨‍💻 Author
+Roshan Patil
+LinkedIn | GitHub
+
+
+
+
+📜 License
 This project is licensed under the MIT License.
